@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pomodoro</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #1e1e2e; color: #cdd6f4;
+         display: flex; flex-direction: column; align-items: center; justify-content: center;
+         min-height: 100vh; margin: 0; gap: 1rem; }
+  #time { font-size: 6rem; font-variant-numeric: tabular-nums; }
+  button { background: #89b4fa; color: #1e1e2e; border: 0; padding: .6rem 1.2rem;
+           border-radius: 6px; font-size: 1rem; cursor: pointer; }
+</style>
+</head>
+<body>
+<div id="time">25:00</div>
+<button id="toggle">Start</button>
+<script>
+  const WORK = 25 * 60;
+  let left = WORK, timer = null;
+  const show = () => {
+    const m = String(Math.floor(left / 60)).padStart(2, "0");
+    const s = String(left % 60).padStart(2, "0");
+    document.getElementById("time").textContent = `${m}:${s}`;
+  };
+  document.getElementById("toggle").onclick = (e) => {
+    if (timer) { clearInterval(timer); timer = null; e.target.textContent = "Start"; return; }
+    e.target.textContent = "Pause";
+    timer = setInterval(() => {
+      left--;
+      show();
+      if (left <= 0) { clearInterval(timer); timer = null; left = WORK; show();
+        e.target.textContent = "Start"; alert("Time for a break."); }
+    }, 1000);
+  };
+  show();
+</script>
+</body>
+</html>
